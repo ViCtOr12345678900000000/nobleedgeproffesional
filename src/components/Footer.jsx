@@ -14,29 +14,44 @@ import {
 
 export default function Footer() {
   const [email, setEmail] = useState("");
-  const [newsStatus, setNewsStatus] = useState("idle"); // idle | sending | sent
+  const [newsStatus, setNewsStatus] = useState("idle"); // idle | sending | sent | error
 
   const subscribe = async (e) => {
     e.preventDefault();
     setNewsStatus("sending");
-    const payload = {
-      email,
-      name: "Newsletter Subscriber",
-      message: `New Noble Insights subscriber: ${email}`,
-      _subject: `New Newsletter Subscriber - ${email}`,
-      _template: "table",
-      _replyto: email,
-    };
-    fetch("https://formsubmit.co/ajax/fornoble2@gmail.com", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload),
-      keepalive: true,
-    }).catch(() => {});
-    setTimeout(() => {
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/fornoble2@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          email,
+          name: "Newsletter Subscriber",
+          message: `New Noble Insights subscriber: ${email}`,
+          _subject: `New Newsletter Subscriber - ${email}`,
+          _template: "table",
+          _replyto: email,
+          _captcha: "false",
+          _autoresponse: `Thank you for joining Noble Insights!
+
+You are now subscribed to monthly thinking on finance, strategy and disciplined growth from Noble Edge Professional Services.
+
+We will be in touch soon.
+
+— Noble Edge Professional Services
+Lagos Mainland, Nigeria`,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      console.log("FormSubmit response:", res.status, data);
+      if (!res.ok) throw new Error(data.message || "Failed");
+
       setNewsStatus("sent");
       setEmail("");
-    }, 1200);
+    } catch (err) {
+      console.error(err);
+      setNewsStatus("error");
+    }
   };
 
   return (
@@ -136,6 +151,11 @@ export default function Footer() {
             </p>
             {newsStatus === "sent" ? (
               <p className="flex items-center gap-2 bg-green-500/10 border border-green-500/30 p-3 text-[13px] text-green-300 mt-4"><CheckCircle size={16}/> You're in! Check your inbox for Noble Insights.</p>
+            ) : newsStatus === "error" ? (
+              <p className="bg-red-500/10 border border-red-500/30 p-3 text-[13px] text-red-300 mt-4">
+                Could not subscribe. Please try again or email us at fornoble2@gmail.com
+                <button onClick={() => setNewsStatus("idle")} className="underline ml-1">Retry</button>
+              </p>
             ) : (
               <form className="flex mt-4" onSubmit={subscribe}>
                 <input
