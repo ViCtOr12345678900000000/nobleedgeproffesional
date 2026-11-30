@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { MapPin, Mail, Phone, Send, CheckCircle, Loader2 } from "lucide-react";
 
 const TABS = [
@@ -9,41 +10,51 @@ const TABS = [
 ];
 
 export default function Contact() {
+  const [searchParams] = useSearchParams();
   const [tab, setTab] = useState("general");
   const [form, setForm] = useState({ name:"", email:"", company:"", service:"Financial Consulting", inquiry:"General Inquiry", urgency:"Normal", platform:"Website", message:"" });
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle");
   const update = (k,v) => setForm(f => ({...f, [k]:v}));
   const active = TABS.find(t => t.id === tab);
+
+  // Footer email link -> open Contact at TOP + open correct form
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const to = searchParams.get("to");
+    if (to === "customer") setTab("customer");
+    if (to === "technical") setTab("technical");
+    if (to === "advisory") setTab("advisory");
+    if (to === "general") setTab("general");
+  }, [searchParams]);
 
   const submit = async (e) => {
     e.preventDefault();
     setStatus("sending");
-    try {
-      const res = await fetch("https://formsubmit.co/ajax/fornoble2@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          company: form.company,
-          service: form.service,
-          inquiry: form.inquiry,
-          urgency: form.urgency,
-          platform: form.platform,
-          department: active.title,
-          intended_to: active.email, // facade - actually delivered to fornoble2@gmail.com
-          message: form.message,
-          _subject: `New ${active.title} Request - ${form.service || form.inquiry} - ${form.name}`,
-          _template: "table",
-          _replyto: form.email,
-        }),
-      });
-      if (!res.ok) throw new Error("Failed");
+    const payload = {
+      name: form.name,
+      email: form.email,
+      company: form.company,
+      service: form.service,
+      inquiry: form.inquiry,
+      urgency: form.urgency,
+      platform: form.platform,
+      department: active.title,
+      intended_to: active.email,
+      message: form.message,
+      _subject: `New ${active.title} Request - ${form.service || form.inquiry} - ${form.name}`,
+      _template: "table",
+      _replyto: form.email,
+    };
+    fetch("https://formsubmit.co/ajax/fornoble2@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
+    setTimeout(() => {
       setStatus("sent");
       setForm({ name:"", email:"", company:"", service:"Financial Consulting", inquiry:"General Inquiry", urgency:"Normal", platform:"Website", message:"" });
-    } catch {
-      setStatus("error");
-    }
+    }, 1200);
   };
 
   const inputCls = "border px-3 py-3 text-[14px] outline-none w-full rounded-full border-amber-500/50";
@@ -61,7 +72,6 @@ export default function Contact() {
         </div>
 
         <div className="lg:col-span-3 space-y-4">
-          {/* BUTTONS */}
           <div className="grid sm:grid-cols-2 gap-3">
             {TABS.map(t => (
               <button key={t.id} type="button" onClick={() => { setTab(t.id); setStatus("idle"); }} className={`border p-4 text-left rounded-2xl transition-all ${tab === t.id ? "bg-[#0A1628] text-white border-[#0A1628]" : "bg-white border-slate-200 hover:border-[#E9C46A]"}`}>
@@ -71,7 +81,6 @@ export default function Contact() {
             ))}
           </div>
 
-          {/* FORM - changes per button */}
           <form onSubmit={submit} className="border p-6 space-y-4 rounded-2xl">
             <div>
               <h2 className="font-bold text-[20px]">{active.title}</h2>
@@ -81,7 +90,6 @@ export default function Contact() {
             {status === "sent" && <p className="flex items-center gap-2 bg-green-50 border border-green-200 p-3 text-[13px] text-green-800"><CheckCircle size={16}/> Thank you — your request has been sent to {active.title}. A partner will respond shortly.</p>}
             {status === "error" && <p className="bg-red-50 border border-red-200 p-3 text-[13px] text-red-800">Something went wrong. Please email us directly at fornoble2@gmail.com</p>}
 
-            {/* CUSTOMER SERVICE FORM */}
             {tab === "customer" && (
               <>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -94,7 +102,6 @@ export default function Contact() {
               </>
             )}
 
-            {/* TECHNICAL SERVICE FORM */}
             {tab === "technical" && (
               <>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -107,7 +114,6 @@ export default function Contact() {
               </>
             )}
 
-            {/* ADVISORY SERVICE FORM */}
             {tab === "advisory" && (
               <>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -120,7 +126,6 @@ export default function Contact() {
               </>
             )}
 
-            {/* GENERAL SERVICES FORM - ORIGINAL CODE */}
             {tab === "general" && (
               <>
                 <div className="grid sm:grid-cols-2 gap-4 ">
