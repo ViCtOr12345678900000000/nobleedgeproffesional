@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, Download, BookOpen } from "lucide-react";
 
+
 const links = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
@@ -18,8 +19,10 @@ export default function Navbar() {
     <nav className="w-full bg-white border-b border-slate-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <div className="w-[42px] h-[42px] bg-[#0A2342] flex items-center justify-center">
-            <div className="w-[18px] h-[18px] bg-[#C5A880] rotate-45 rounded-[2px]"></div>
+          <div className="w-[42px] h-[42px] bg-emerald-400 flex items-center justify-center rounded-xl overflow-hidden">
+            <div className="">
+              <img src="logo.png" alt=""  />
+            </div>
           </div>
           <div className="leading-none">
             <p className="font-serif-luxury text-[20px] font-bold tracking-[0.15em] text-[#0A2342]">NOBLE EDGE</p>

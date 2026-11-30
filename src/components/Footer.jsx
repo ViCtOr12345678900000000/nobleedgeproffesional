@@ -48,9 +48,11 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-[38px] h-[38px] bg-[#E9C46A] flex items-center justify-center">
-                <div className="w-[14px] h-[14px] bg-[#0A1628] rotate-45 rounded-[2px]"></div>
-              </div>
+              <div className="w-[42px] h-[42px] border border-amber-300/20 flex items-center justify-center rounded-xl overflow-hidden">
+                <div className="">
+                  <img src="logo.png" alt="" />
+                </div>
+             </div>
               <div className="leading-none">
                 <p className="font-serif-luxury text-[17px] font-bold tracking-[0.12em]">NOBLE EDGE</p>
                 <p className="text-[8px] font-bold tracking-[0.3em] text-[#E9C46A] mt-1">PROFESSIONAL SERVICES</p>
