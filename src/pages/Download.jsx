@@ -8,7 +8,7 @@ const downloads = [
     desc: "Main accounting app. Download the Setup, then double-click it to install.",
     file: "/docs/Kompanion_Setup.exe",
     button: "Download Kompanion",
-    note: "Setup drops into your Download folder",
+    note: "",
   },
   {
     icon: <HardDrive size={20} />,
@@ -16,7 +16,7 @@ const downloads = [
     desc: "Storage tool (Kompanion Backend 10.3). Host this in your OneDrive folder for backup & restore.",
     file: "/docs/Kompanion_Backend_10.3.exe",
     button: "Download Backend",
-    note: "Move to OneDrive after install — no need to open it",
+    note: "",
   },
   {
     icon: <BookOpen size={20} />,
@@ -24,7 +24,7 @@ const downloads = [
     desc: "Full literature on how Kompanion works, its features and reports.",
     file: "/docs/Kompanion_App_Literature.pdf",
     button: "Download App Literature",
-    note: "PDF • Opens in new tab",
+    note: "",
   },
   {
     icon: <FileCheck size={20} />,
@@ -32,7 +32,7 @@ const downloads = [
     desc: "Terms and conditions for using Kompanion.",
     file: "/docs/KOMPANION_USER_AGREEMENT.pdf",
     button: "Download User Agreement",
-    note: "PDF • Please read before install",
+    note: "Please read before installing Kompanion",
   },
 ];
 
@@ -81,13 +81,13 @@ export default function DownloadPage() {
                       <p className="text-[11px] text-slate-400 mt-2">{item.note}</p>
                     </div>
                   </div>
-                  <a href={item.file} download><button className="w-full mt-4 bg-[#E9C46A] text-black text-[13px] font-semibold px-5 py-3 flex items-center justify-center gap-2">{item.button} <ArrowRight size={15} /></button></a>
+                  <a href={item.file} download><button className="w-full mt-4 bg-[#E9C46A] text-black text-[13px] font-semibold px-5 py-3 flex items-center justify-center gap-2 rounded-full hover:bg-white hover:scale-102 duration-200 ">{item.button} <ArrowRight size={15} /></button></a>
                 </div>
               ))}
             </div>
-            <div className="bg-[#E9C46A] text-black p-4 mt-3 flex items-center justify-between gap-3">
-              <div><p className="font-bold text-[14px]">Need help installing?</p><p className="text-[12px] opacity-80">A real conversation, not a sales call.</p></div>
-              <Link to="/contact"><button className="bg-[#0A1628] text-white text-[12px] font-semibold px-3 py-2 flex items-center gap-1">Book <ArrowRight size={13} /></button></Link>
+            <div className="bg-[#E9C46A] text-black p-4 mt-3 flex items-center justify-between gap-3 md:rounded-full">
+              <div><p className="font-bold text-[14px]">Need help installing?</p><p className="text-[12px] opacity-80">Connect with a representative.</p></div>
+              <Link to="/contact"><button className="bg-[#0A1628] text-white text-[12px] font-semibold px-3 py-2 flex items-center gap-1 rounded-full hover:bg-white hover:scale-105 duration-200 hover:text-black border border-mauve-500/50">Book <ArrowRight size={13} /></button></Link>
             </div>
           </div>
         </div>

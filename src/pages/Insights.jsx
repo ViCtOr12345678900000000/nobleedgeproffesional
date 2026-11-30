@@ -58,8 +58,8 @@ export default function Insights() {
 
       <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5 ">
         {posts.map((p) => (
-          <div key={p.title} className="border border-mauve-500/50 shadow-2xl bg-[#0A1628]/30 p-6 flex flex-col hover:shadow-lg transition rounded-2xl">
-            <div className="w-[36px] h-[36px] bg-[#E9C46A] flex items-center justify-center rounded-full">
+          <div key={p.title} className="border border-mauve-500/50 shadow-2xl bg-[#E9C46A] /30 p-6 flex flex-col hover:shadow-lg transition rounded-2xl">
+            <div className="w-[36px] h-[36px] bg-[#0A1628] text-white flex items-center justify-center rounded-full">
               <FileText size={18} />
             </div>
             <p className="text-[10px] font-bold tracking-[0.2em] text-[#C5A880] mt-4">{p.tag}</p>
