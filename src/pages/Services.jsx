@@ -1,9 +1,11 @@
+import SEO from "../components/SEO";
 import { services } from "../data/content";
 import { Check, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 export default function Services() {
   return (
     <div className="bg-white">
+      <SEO title="Our Services | Financial Advisory, Tax, Audit & Management Consulting" description="Financial Advisory, Management Consulting, Tax & Compliance, Audit & Assurance, Business Strategy in Nigeria. What we do, in detail." url="https://www.nobleedgepro.com/services" />
       <div className="bg-[#0A1628] text-white py-16"><div className="max-w-7xl mx-auto px-6"><p className="text-[11px] font-bold tracking-[0.3em] text-[#E9C46A]">OUR SERVICES</p><h1 className="font-serif-luxury text-[42px] sm:text-[56px] font-bold mt-3">What we do, in detail.</h1><p className="text-slate-300 mt-3 max-w-[600px]">Passion for excellence, competence & commitment — building long-standing relationships.</p></div></div>
       <div className="max-w-7xl mx-auto px-6 py-12 space-y-12">
         {services.map(s => (

@@ -1,51 +1,23 @@
+import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 import { ArrowRight, Download, HardDrive, BookOpen, FileCheck } from "lucide-react";
 
 const downloads = [
-  {
-    icon: <Download size={20} />,
-    title: "Kompanion",
-    desc: "Main accounting app. Download the Setup, then double-click it to install.",
-    file: "/docs/Kompanion_Setup.exe",
-    button: "Download Kompanion",
-    note: "",
-  },
-  {
-    icon: <HardDrive size={20} />,
-    title: "Kompanion Backend",
-    desc: "Storage tool (Kompanion Backend 10.3). Host this in your OneDrive folder for backup & restore.",
-    file: "/docs/Kompanion_Backend_10.3.exe",
-    button: "Download Backend",
-    note: "",
-  },
-  {
-    icon: <BookOpen size={20} />,
-    title: "App Literature",
-    desc: "Full literature on how Kompanion works, its features and reports.",
-    file: "/docs/Kompanion_App_Literature.pdf",
-    button: "Download App Literature",
-    note: "",
-  },
-  {
-    icon: <FileCheck size={20} />,
-    title: "User Agreement",
-    desc: "Terms and conditions for using Kompanion.",
-    file: "/docs/KOMPANION_USER_AGREEMENT.pdf",
-    button: "Download User Agreement",
-    note: "Please read before installing Kompanion",
-  },
+  { icon: <Download size={20} />, title: "Kompanion", desc: "Main accounting app. Download the Setup, then double-click it to install.", file: "/docs/Kompanion_Setup.exe", button: "Download Kompanion", note: "" },
+  { icon: <HardDrive size={20} />, title: "Kompanion Backend", desc: "Storage tool (Kompanion Backend 10.3). Host this in your OneDrive folder for backup & restore.", file: "/docs/Kompanion_Backend_10.3.exe", button: "Download Backend", note: "" },
+  { icon: <BookOpen size={20} />, title: "App Literature", desc: "Full literature on how Kompanion works, its features and reports.", file: "/docs/Kompanion_App_Literature.pdf", button: "Download App Literature", note: "" },
+  { icon: <FileCheck size={20} />, title: "User Agreement", desc: "Terms and conditions for using Kompanion.", file: "/docs/KOMPANION_USER_AGREEMENT.pdf", button: "Download User Agreement", note: "Please read before installing Kompanion" },
 ];
 
 export default function DownloadPage() {
   return (
     <section className="w-full bg-[#0A1628] text-white">
+      <SEO title="Download Kompanion | Accounting App by Noble Edge" description="Download Kompanion App, Kompanion Backend 10.3, App Literature & User Agreement. A real companion for your accounting." url="https://www.nobleedgepro.com/download" />
       <div className="max-w-7xl mx-auto px-6 py-14 lg:py-16">
         <p className="text-[11px] font-bold tracking-[0.3em] text-[#E9C46A]">FINANCIAL & MANAGEMENT CONSULTING • NIGERIA</p>
         <h1 className="font-serif-luxury font-bold leading-[0.95] mt-4 text-[56px] sm:text-[72px] lg:text-[88px]">Download.<br/><span className="italic text-[#E9C46A]">Kompanion.</span></h1>
         <p className="text-slate-300 mt-6 max-w-[600px] leading-relaxed">Read the preamble first, then download Kompanion and the Backend. A real companion for your accounting — not just another software.</p>
-
         <div className="grid lg:grid-cols-2 gap-10 items-start mt-10">
-          {/* LEFT - PREAMBLE */}
           <div>
             <div className="inline-flex items-center gap-2 border border-[#E9C46A]/60 px-3 py-2"><span className="w-2 h-2 rounded-full bg-[#E9C46A]"></span><span className="text-[11px] font-bold tracking-[0.15em] text-[#E9C46A]">PREAMBLE • PLEASE READ BEFORE INSTALLING</span></div>
             <div className="space-y-5 mt-6 text-slate-300 text-[14px] leading-relaxed">
@@ -64,8 +36,6 @@ export default function DownloadPage() {
               <p>Kompanion has been developed after years of extensive research, and observation of other accounting applications. Most of its features take into account the psychology of the end user, the need for data integrity, business continuity, and as far as possible, relevant legislations and standards, among others.</p>
             </div>
           </div>
-
-          {/* RIGHT - DOWNLOADS */}
           <div className="bg-[#122A44] border border-white/10 p-6 sm:p-7 relative">
             <div className="absolute top-6 right-6 w-[20px] h-[20px] bg-[#E9C46A] rotate-45 rounded-[3px]"></div>
             <p className="text-[11px] font-bold tracking-[0.3em] text-[#E9C46A]">THE NOBLE EDGE</p>
@@ -73,22 +43,12 @@ export default function DownloadPage() {
             <div className="space-y-3 mt-6">
               {downloads.map((item) => (
                 <div key={item.title} className="bg-[#1A3552] p-4">
-                  <div className="flex items-start gap-3">
-                    <div className="text-[#E9C46A] mt-1">{item.icon}</div>
-                    <div className="flex-1">
-                      <p className="font-bold text-[14px]">{item.title}</p>
-                      <p className="text-[13px] text-slate-300 mt-1">{item.desc}</p>
-                      <p className="text-[11px] text-slate-400 mt-2">{item.note}</p>
-                    </div>
-                  </div>
+                  <div className="flex items-start gap-3"><div className="text-[#E9C46A] mt-1">{item.icon}</div><div className="flex-1"><p className="font-bold text-[14px]">{item.title}</p><p className="text-[13px] text-slate-300 mt-1">{item.desc}</p><p className="text-[11px] text-slate-400 mt-2">{item.note}</p></div></div>
                   <a href={item.file} download><button className="w-full mt-4 bg-[#E9C46A] text-black text-[13px] font-semibold px-5 py-3 flex items-center justify-center gap-2 rounded-full hover:bg-white hover:scale-102 duration-200 ">{item.button} <ArrowRight size={15} /></button></a>
                 </div>
               ))}
             </div>
-            <div className="bg-[#E9C46A] text-black p-4 mt-3 flex items-center justify-between gap-3 md:rounded-full">
-              <div><p className="font-bold text-[14px]">Need help installing?</p><p className="text-[12px] opacity-80">Connect with a representative.</p></div>
-              <Link to="/contact"><button className="bg-[#0A1628] text-white text-[12px] font-semibold px-3 py-2 flex items-center gap-1 rounded-full hover:bg-white hover:scale-105 duration-200 hover:text-black border border-mauve-500/50">Book <ArrowRight size={13} /></button></Link>
-            </div>
+            <div className="bg-[#E9C46A] text-black p-4 mt-3 flex items-center justify-between gap-3 md:rounded-full"><div><p className="font-bold text-[14px]">Need help installing?</p><p className="text-[12px] opacity-80">Connect with a representative.</p></div><Link to="/contact"><button className="bg-[#0A1628] text-white text-[12px] font-semibold px-3 py-2 flex items-center gap-1 rounded-full hover:bg-white hover:scale-105 duration-200 hover:text-black border border-mauve-500/50">Book <ArrowRight size={13} /></button></Link></div>
           </div>
         </div>
       </div>
