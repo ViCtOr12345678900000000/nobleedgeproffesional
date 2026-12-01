@@ -9,6 +9,29 @@ const TABS = [
   { id: "general", label: "General Services", email: "fornoble2@gmail.com", title: "General Services", desc: "Not sure where it goes? Send it here." },
 ];
 
+// 👇 Smooth scroll with custom duration
+const smoothScrollToTop = (duration = 800) => {
+  const start = window.scrollY;
+  const startTime = performance.now();
+
+  const animate = (currentTime) => {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    // ease-in-out - starts slow, speeds up, slows down at end
+    const ease = progress < 0.5
+      ? 2 * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+    window.scrollTo(0, start * (1 - ease));
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    }
+  };
+
+  requestAnimationFrame(animate);
+};
+
 export default function Contact() {
   const [searchParams] = useSearchParams();
   const [tab, setTab] = useState("general");
@@ -17,9 +40,9 @@ export default function Contact() {
   const update = (k,v) => setForm(f => ({...f, [k]:v}));
   const active = TABS.find(t => t.id === tab);
 
-  // Footer email link -> open Contact at TOP + open correct form
+  // Footer / Body email link -> smooth scroll to TOP + open correct form
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollToTop(800);
     const to = searchParams.get("to");
     if (to === "customer") setTab("customer");
     if (to === "technical") setTab("technical");
