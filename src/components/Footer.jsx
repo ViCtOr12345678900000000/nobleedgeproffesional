@@ -27,7 +27,7 @@ export default function Footer() {
           email,
           name: "Newsletter Subscriber",
           message: `New Noble Insights subscriber: ${email}`,
-          _subject: `New Newsletter Subscriber - ${email}`,
+          _subject: `New Subscriber's Request - ${email}`,
           _template: "table",
           _replyto: email,
           _captcha: "false",

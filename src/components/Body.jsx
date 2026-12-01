@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 
 export default function Body() {
   return (
@@ -16,6 +16,31 @@ export default function Body() {
           <div className="border-t border-slate-700 mt-10 pt-6">
             <div className="inline-flex items-center gap-2 border border-[#E9C46A]/60 px-3 py-2"><span className="w-2 h-2 rounded-full bg-[#E9C46A]"></span><span className="text-[11px] font-bold tracking-[0.15em] text-[#E9C46A]">TRUSTED • INDEPENDENT • CONFIDENTIAL</span></div>
             <p className="text-[13px] text-slate-400 mt-3">Small enough for personal service. Large enough for specialist expertise.</p>
+
+{/* 👇 NEW EMAILS - ROUNDED */}
+<div className="mt-6">
+  <p className="text-[11px] font-bold tracking-[0.2em] text-[#E9C46A] flex items-center gap-2"><Mail size={13}/> REACH US DIRECTLY</p>
+  <div className="grid sm:grid-cols-2 gap-2 mt-3 text-[13px]">
+    <Link to="/contact?to=customer" className="bg-[#122A44] border border-white/10 px-3 py-2.5 rounded-2xl hover:border-[#E9C46A]/60 transition">
+      <span className="block text-[10px] tracking-widest text-slate-400 font-bold">CUSTOMER SERVICE</span>
+      <span className="text-slate-200 break-all">customerservice@nobleedgepro.com</span>
+    </Link>
+    <Link to="/contact?to=technical" className="bg-[#122A44] border border-white/10 px-3 py-2.5 rounded-2xl hover:border-[#E9C46A]/60 transition">
+      <span className="block text-[10px] tracking-widest text-slate-400 font-bold">TECHNICAL SERVICE</span>
+      <span className="text-slate-200 break-all">technicalservice@nobleedgepro.com</span>
+    </Link>
+    <Link to="/contact?to=advisory" className="bg-[#122A44] border border-white/10 px-3 py-2.5 rounded-2xl hover:border-[#E9C46A]/60 transition">
+      <span className="block text-[10px] tracking-widest text-slate-400 font-bold">ADVISORY SERVICE</span>
+      <span className="text-slate-200 break-all">advisoryservice@nobleedgepro.com</span>
+    </Link>
+    <Link to="/contact?to=general" className="bg-[#122A44] border border-white/10 px-3 py-2.5 rounded-2xl hover:border-[#E9C46A]/60 transition">
+      <span className="block text-[10px] tracking-widest text-slate-400 font-bold">GENERAL ENQUIRIES</span>
+      <span className="text-slate-200 break-all">fornoble2@gmail.com</span>
+    </Link>
+  </div>
+</div>
+            {/* 👆 END NEW EMAILS */}
+
           </div>
         </div>
         <div className="bg-[#122A44] border border-white/10 p-6 sm:p-7 relative rounded-2xl">
