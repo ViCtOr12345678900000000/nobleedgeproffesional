@@ -31,19 +31,10 @@ export default function Footer() {
           _template: "table",
           _replyto: email,
           _captcha: "false",
-          _autoresponse: `Thank you for joining Noble Insights!
-
-You are now subscribed to monthly thinking on finance, strategy and disciplined growth from Noble Edge Professional Services.
-
-We will be in touch soon.
-
-— Noble Edge Professional Services
-Lagos Mainland, Nigeria`,
         }),
       });
 
       const data = await res.json().catch(() => ({}));
-      console.log("FormSubmit response:", res.status, data);
       if (!res.ok) throw new Error(data.message || "Failed");
 
       setNewsStatus("sent");
@@ -150,7 +141,7 @@ Lagos Mainland, Nigeria`,
               Monthly thinking on finance, strategy and disciplined growth.
             </p>
             {newsStatus === "sent" ? (
-              <p className="flex items-center gap-2 bg-green-500/10 border border-green-500/30 p-3 text-[13px] text-green-300 mt-4"><CheckCircle size={16}/> You're in! Check your inbox for Noble Insights.</p>
+              <p className="flex items-center gap-2 bg-green-500/10 border border-green-500/30 p-3 text-[13px] text-green-300 mt-4"><CheckCircle size={16}/> You're in! We will get in touch soon.</p>
             ) : newsStatus === "error" ? (
               <p className="bg-red-500/10 border border-red-500/30 p-3 text-[13px] text-red-300 mt-4">
                 Could not subscribe. Please try again or email us at fornoble2@gmail.com
