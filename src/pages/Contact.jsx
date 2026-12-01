@@ -19,7 +19,7 @@ export default function Contact() {
 
   // Footer email link -> open Contact at TOP + open correct form
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
     const to = searchParams.get("to");
     if (to === "customer") setTab("customer");
     if (to === "technical") setTab("technical");
